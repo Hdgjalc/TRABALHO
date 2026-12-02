@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<!-- ======================================================================= -->
+<!-- 1. CABEÇALHO E IMPORTAÇÃO DO BOOTSTRAP                                  -->
+<!-- ======================================================================= -->
+<head>
+    <meta charset="UTF-8">
+    <title>Suporte Técnico - Chamados</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+    <div class="container py-4">
+        <h2 class="mb-4">Sistema de Gerenciamento de Chamados</h2>
+
+        <!-- =================================================================== -->
+        <!-- 2. FORMULÁRIO PARA ABRIR UM NOVO CHAMADO                            -->
+        <!-- =================================================================== -->
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header bg-primary text-white">
+                Abrir Novo Chamado
+            </div>
+
+            <div class="card-body">
+                <form action="/chamados" method="POST" class="row g-3">
+
+                    <!-- Campo: Seleção do Usuário Solicitante -->
+                    <div class="col-md-4">
+                        <label class="form-label">Solicitante</label>
+                        <select name="usuario_id" class="form-select" required>
+                            {% for u in usuarios %}
+                                <option value="{{ u.id }}">{{ u.nome }} ({{ u.departamento }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Campo: Seleção da Categoria do Problema -->
+                    <div class="col-md-4">
+                        <label class="form-label">Categoria</label>
+                        <select name="categoria_id" class="form-select" required>
+                            {% for c in categorias %}
+                                <option value="{{ c.id }}">{{ c.nome }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Campo: Nome/Código do Equipamento -->
+                    <div class="col-md-4">
+                        <label class="form-label">Equipamento</label>
+                        <input type="text" name="equipamento" class="form-control" placeholder="Ex: Notebook Dell #14" required>
+                    </div>
+
+                    <!-- Campo: Descrição Detalhada do Problema -->
+                    <div class="col-12">
+                        <label class="form-label">Descrição do Problema</label>
+                        <textarea name="descricao" class="form-control" rows="2" required></textarea>
+                    </div>
+
+                    <!-- Botão de Envio -->
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-primary">Cadastrar Chamado</button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- 3. TABELA DE LISTAGEM DOS CHAMADOS REGISTRADOS (SQLITE)             -->
+        <!-- =================================================================== -->
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white">
+                Chamados Registrados (SQLite)
+            </div>
+
+            <div class="card-body p-0">
+                <table class="table table-striped mb-0">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Solicitante</th>
+                            <th>Categoria</th>
+                            <th>Equipamento</th>
+                            <th>Status</th>
+                            <th>Data</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for ch in chamados %}
+                            <tr>
+                                <td>{{ ch.id }}</td>
+                                <td>{{ ch.solicitante }}</td>
+                                <td>{{ ch.categoria }}</td>
+                                <td>{{ ch.equipamento }}</td>
+                                <td>
+                                    <span class="badge bg-info text-dark">{{ ch.status }}</span>
+                                </td>
+                                <td>{{ ch.data_abertura }}</td>
+                                <td>
+                                    <a href="/chamado/{{ ch.id }}" class="btn btn-sm btn-outline-primary">
+                                        Detalhes / Histórico
+                                    </a>
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="7" class="text-center py-3 text-muted">
+                                    Nenhum chamado cadastrado ainda.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
